@@ -83,9 +83,9 @@ def _init_boltz(recycles=0):
     model_parallel_devices = os.environ.get("NACRAFT_BOLTZ_DEVICES")
     if model_parallel_devices:
         names = tuple(name.strip() for name in model_parallel_devices.split(",") if name.strip())
-        if len(names) not in (2, 3, 4, 5):
+        if len(names) not in range(2, 9):
             raise ValueError(
-                "NACRAFT_BOLTZ_DEVICES must contain two to five devices, "
+                "NACRAFT_BOLTZ_DEVICES must contain two to eight devices, "
                 "e.g. cuda:0,cuda:1,cuda:2,cuda:3,cuda:4"
             )
         from experiments.OGA.scripts.multigpu_boltz import dispatch_oga_boltz

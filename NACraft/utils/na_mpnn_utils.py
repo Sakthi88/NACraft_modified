@@ -195,7 +195,9 @@ def _parse_fasta(fasta_path: str) -> List[str]:
     if seq is not None:
         sequences.append((overall, seq))
 
-    return [seq[1].split(":")[0] for seq in sequences]
+    # The bundled NA-MPNN runner separates chains with '/', while some older
+    # outputs used ':'. Extract only the first (RNA binder) chain in either case.
+    return [seq[1].replace("/", ":").split(":")[0] for seq in sequences]
 
 
 def nampnn_seq_to_boltz(seq: str, polymer_type: str) -> str:
@@ -224,6 +226,7 @@ def perform_tied_nampnn_redesign(
     motif_indices: Optional[List[int]] = None,
     temperature: float = 0.1,
     seed: int = 0,
+    parse_na_only: bool = True,
 ):
     """Run tied NA-MPNN redesign across multiple states.
 
@@ -305,7 +308,7 @@ def perform_tied_nampnn_redesign(
         "--symmetry_weights", sym_wts,
         "--omit_AA", omit_aa,
         "--design_na_only", "1",
-        "--parse_na_only", "1",
+        "--parse_na_only", str(int(parse_na_only)),
         "--na_shared_tokens", "0",
         "--number_of_batches", str(num_seqs),
         "--temperature", str(temperature),

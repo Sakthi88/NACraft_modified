@@ -94,3 +94,13 @@ RNA适配体设计需求/
 /progress.md
 /task_plan.md
 /tests/test_af3_grad.py
+
+# Local campaign data / dev context (not for release)
+/OGA_docking/
+/feishu_report/
+/context_*.md
+/filter.md
+/AGENTS.md
+/NACraft/experiments/
+/NACraft/filter/validation/
+/NACraft/filter/slurm_*.sh

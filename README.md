@@ -94,6 +94,15 @@ Sequence gradients always come from Boltz-1. `predictor: boltz` and `predictor: 
 
 The NACraft-compatible Boltz-1 source is included because sequence gradients depend on this implementation. Boltz checkpoints and CCD data, AF3 source and parameters, sequence databases, MSA/template caches, and generated outputs are not included. The NA-MPNN submodule and retained LigandMPNN code are distributed with the repository, but their model checkpoints are not. Released experiment workflows are indexed in [`NACraft/experiments/README.md`](NACraft/experiments/README.md).
 
+## Optional secondary-structure filter
+
+The opt-in [`NACraft/filter`](NACraft/filter/README.md) stage runs SPOT-RNA,
+MXfold2 and RNAfold, checks 2–4 helices (at least 3 consecutive base pairs each),
+terminal tail lengths and protein-contact contributions, then applies AF3 confidence
+filters per model. It supports DNA-specific RNAfold parameters and does not modify
+the design engines. Installation, Slurm examples and paper-method definitions are
+documented in the module README.
+
 ## Requirements
 
 - Linux and an NVIDIA GPU with a working CUDA installation;
@@ -361,7 +370,7 @@ If you find our work helpful, please star and cite our paper:
 ```bibtex
 @article{zhu_nacraft_2026,
 	title = {{NACraft}: {Programmatic} nucleic-acid aptamer design via all-atom structure-model feedback},
-	author = {Zhu, Heqin and Wang, Jiaqi and Zhao, Weibo and Xu, Yuzhi and Su, Huang and Wang, Jianmin and Wang, Qianhan and Yu, Yuntao and You, Ziyi and Du, Gang and Heng, Pheng Ann and Zhang, Liqin and Zhang, Odin},
+	author = {Zhu, Heqin and Wang, Jiaqi and Zhao, Weibo and XU, YUZHI and Su, Huang and Wang, Jianmin and Wang, Qianhan and Yu, Yuntao and You, Ziyi and Du, Gang and Heng, Pheng Ann and Zhang, Liqin and Zhang, Odin},
 	journal = {bioRxiv},
 	year = {2026},
 	publisher = {Cold Spring Harbor Laboratory},
